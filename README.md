@@ -4,6 +4,8 @@ Desktop CAT (Computer-Assisted Translation) & binary `.gmd` Extract/Rebuilder su
 
 **Created by:** Marcellino Novaldo (`misasajin`)
 
+![RE6 Localization Tool UI](docs/screenshot.png)
+
 ## Features
 
 - **100% RE6 `.gmd` Binary Fidelity (`src/gmd_core.rs`)**
