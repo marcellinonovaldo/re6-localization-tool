@@ -74,15 +74,23 @@ cargo build --release
 
 Release builds use `windows_subsystem = "windows"`, LTO, and symbol stripping, producing a single portable `.exe` with zero external MinGW or VC++ Redistributable DLL dependencies.
 
-## Download & Release Verification
+## Download, Security & Verification
 
-Pre-built Windows x64 binaries are distributed via [GitHub Releases](https://github.com/marcellinonovaldo/re6-localization-tool/releases) as `re6-localization-tool-v<version>-win64.zip` together with a `.sha256` checksum file.
+Pre-built Windows x64 binaries are built automatically from this open-source repository via GitHub Actions (`.github/workflows/release.yml`) and published on [GitHub Releases](https://github.com/marcellinonovaldo/re6-localization-tool/releases) as `re6-localization-tool-v<version>-win64.zip` together with a `.sha256` checksum file.
 
-To verify the downloaded archive on Windows PowerShell:
+- **VirusTotal Scan Report (`v1.0.0` `re6-localization-tool.exe`):** [View full VirusTotal report](https://www.virustotal.com/gui/file/5e495f76d21a67b824b01a533e22130c53aaa8d66f7f8eff5cdb3dfc68a418de)
+- **Official `v1.0.0` SHA-256 Checksums:**
+  - `re6-localization-tool-v1.0.0-win64.zip`: `2c8387a56dcd5025dda7b97813ff3d1ee4e10c8dbc024cbf9860fa52417b6f17`
+  - `re6-localization-tool.exe`: `5e495f76d21a67b824b01a533e22130c53aaa8d66f7f8eff5cdb3dfc68a418de`
+
+To verify the downloaded archive or executable on Windows PowerShell:
 
 ```powershell
 Get-FileHash .\re6-localization-tool-v1.0.0-win64.zip -Algorithm SHA256
+Get-FileHash .\re6-localization-tool.exe -Algorithm SHA256
 ```
+
+*Note: Because open-source releases do not include a paid commercial Authenticode certificate, Windows SmartScreen may display an "Unknown publisher" prompt on first launch. You can verify the file hash above or compile from source directly with `cargo build --release`.*
 
 ## Disclaimer
 
