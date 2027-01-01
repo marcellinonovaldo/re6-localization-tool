@@ -45,6 +45,7 @@ pub fn render_status_bar_and_log_drawer(
                     egui::vec2(left_w, 20.0),
                     egui::Layout::left_to_right(egui::Align::Center),
                     |ui| {
+                        ui.set_min_size(egui::vec2(left_w, 20.0));
                         ui.set_clip_rect(ui.max_rect());
                         if let Some(h) = &state.active_header {
                             ui.add(
@@ -78,6 +79,7 @@ pub fn render_status_bar_and_log_drawer(
                     egui::vec2(center_w, 20.0),
                     egui::Layout::left_to_right(egui::Align::Center),
                     |ui| {
+                        ui.set_min_size(egui::vec2(center_w, 20.0));
                         ui.set_clip_rect(ui.max_rect());
                         ui.spacing_mut().item_spacing.x = 8.0;
                         if let Some(m) = metrics {
@@ -130,6 +132,7 @@ pub fn render_status_bar_and_log_drawer(
                     egui::vec2(right_w, 20.0),
                     egui::Layout::right_to_left(egui::Align::Center),
                     |ui| {
+                        ui.set_min_size(egui::vec2(right_w, 20.0));
                         ui.set_clip_rect(ui.max_rect());
                         ui.spacing_mut().item_spacing.x = 8.0;
                         let log_label = if state.unread_errors > 0 {

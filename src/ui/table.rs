@@ -736,14 +736,19 @@ fn render_empty_workspace(
     palette: &StudioPalette,
 ) {
     let lang = state.ui_lang;
-    ui.centered_and_justified(|ui| {
+    let avail = ui.available_size();
+    let card_w = (avail.x - 32.0).clamp(280.0, 440.0);
+    let top_pad = ((avail.y - 168.0) * 0.42).max(24.0);
+
+    ui.vertical_centered(|ui| {
+        ui.add_space(top_pad);
         egui::Frame::NONE
             .fill(palette.bg_surface)
             .stroke(Stroke::new(1.0_f32, palette.border_subtle))
             .corner_radius(CornerRadius::same(6))
             .inner_margin(egui::Margin::same(24))
             .show(ui, |ui| {
-                ui.set_max_width(440.0);
+                ui.set_width((card_w - 48.0).max(232.0));
                 ui.vertical_centered(|ui| {
                     ui.label(
                         RichText::new("RE6 Localization Tool")
@@ -761,9 +766,10 @@ fn render_empty_workspace(
                         .color(palette.text_secondary),
                     );
                     ui.add_space(16.0);
-                    let btn_w = (ui.available_width() * 0.45).clamp(130.0, 175.0);
-                    ui.horizontal_wrapped(|ui| {
-                        ui.spacing_mut().item_spacing = Vec2::new(12.0, 8.0);
+                    let btn_gap = 12.0;
+                    let btn_w = ((ui.available_width() - btn_gap) * 0.5).max(110.0);
+                    ui.horizontal(|ui| {
+                        ui.spacing_mut().item_spacing.x = btn_gap;
                         let open_file_btn = egui::Button::new(
                             RichText::new(t(lang, "Open .GMD File", "Buka File .GMD"))
                                 .strong()
