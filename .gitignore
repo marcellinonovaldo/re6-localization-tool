@@ -1,0 +1,24 @@
+# Rust build output (keep Cargo.lock for reproducible binary builds)
+/target/
+/dist/
+*.rs.bk
+
+# Crash logs & temporary files
+*.log
+*.tmp
+*.zip
+*.sha256
+
+# Never commit copyrighted game assets or local translation work files
+*.gmd
+*.gmd.bak
+*.txt
+*.csv
+!README.md
+
+# OS / IDE metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

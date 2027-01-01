@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Run tests
+        run: cargo test
+      - name: Build release binary
+        run: cargo build --release
+      - name: Package zip & SHA-256 checksum
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $zip = "re6-localization-tool-$tag-win64.zip"
+          Compress-Archive -Path target/release/re6-localization-tool.exe, README.md, LICENSE -DestinationPath $zip -Force
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+          "$hash  $zip" | Out-File -Encoding ascii "$zip.sha256"
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            re6-localization-tool-*-win64.zip
+            re6-localization-tool-*-win64.zip.sha256

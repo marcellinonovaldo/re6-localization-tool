@@ -1,0 +1,21 @@
+[package]
+name = "re6-localization-tool"
+version = "1.0.0"
+edition = "2021"
+authors = ["Marcellino Novaldo (misasajin)"]
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/marcellinonovaldo/re6-localization-tool"
+keywords = ["resident-evil-6", "gmd", "localization", "modding", "egui"]
+description = "Resident Evil 6 Localization Tool - Desktop CAT & GMD Extract/Rebuilder built with Rust and egui/eframe"
+
+[dependencies]
+eframe = "0.31"
+egui_extras = "0.31"
+rfd = "0.15"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
