@@ -90,7 +90,9 @@ Get-FileHash .\re6-localization-tool-v1.0.0-win64.zip -Algorithm SHA256
 Get-FileHash .\re6-localization-tool.exe -Algorithm SHA256
 ```
 
-*Note: Because open-source releases do not include a paid commercial Authenticode certificate, Windows SmartScreen may display an "Unknown publisher" prompt on first launch. You can verify the file hash above or compile from source directly with `cargo build --release`.*
+*Note on antivirus & SmartScreen false positives:* Because open-source Rust Windows binaries compiled without a paid Authenticode certificate (especially with `lto` and `strip`) can occasionally trigger generic machine-learning heuristic detections on VirusTotal (such as `Trojan:Win32/Wacatac.B!ml`) or a Windows SmartScreen "Unknown publisher" prompt, please note these are **false positives**.
+- The `v1.0.0` executable has been submitted to **Microsoft Security Intelligence** for official false-positive verification (**Submission ID:** `1ddd6dc8-4920-45ac-a391-ee2f63f8e257`, status: *In progress* — current Microsoft Cloud/Client check already reports `No malware detected`).
+- Every release binary is compiled transparently from this public source code by GitHub Actions (`.github/workflows/release.yml`), and you can always inspect the source or compile it yourself with `cargo build --release`.
 
 ## Disclaimer
 
